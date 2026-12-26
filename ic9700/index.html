@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icom IC-9700 firmware patcher</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Browser patcher for the Icom IC-9700: four display themes, memory names in the scope, spans up to ±3 MHz and a two band memory scan. For Icom E 1.50 and SQ6EMM 20261119v14.">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2)}
+:root{color-scheme:dark;--bg:#0b0c11;--panel:#191c25;--key:#262a34;--ink:#f3efe7;--dim:#b3ad9f;--acc:#f5b04c;--on:#1a1206;--warn:#ff8a76}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:auto;padding:0 max(16px,3vw)}
+h1,h2,h3{line-height:1.1;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px}
+p{margin:.6em 0;max-width:66ch}a{color:var(--acc)}code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+img{display:block;width:100%;height:auto;image-rendering:auto}
+button,.btn{font:600 17px/1 Barlow,"Segoe UI",sans-serif;min-height:46px;padding:0 18px;border:0;border-radius:6px;background:var(--key);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.screen{background:#000;border-radius:10px;padding:10px;box-shadow:0 0 0 1px #ffffff1c}
+.screen img{border-radius:3px;aspect-ratio:480/272}
+.dim{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:clamp(28px,5vw,64px)}
+.top p{font-size:19px;color:var(--dim);max-width:62ch;margin:.7em 0 1.3em}
+</style>
+<header class="w top">
+  <h1>Icom IC-9700 firmware patcher</h1>
+  <p>Four display themes, memory names in the scope, spans up to ±3 MHz and a memory scan across two bands. For the Icom IC-9700 (E), by Manfred DF4MC.</p>
+  <a class="btn go" href="#patcher">Patch your firmware</a>
+</header>
+
+<style>
+.band{background:var(--panel);padding-block:clamp(32px,5vw,68px)}
+.plain{padding-block:clamp(32px,5vw,68px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,52px);align-items:center}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
+.tabs button{padding:0 6px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band">
+  <div class="w two">
+    <div>
+      <div class="screen"><img id="shot" src="images/amber-wide.png" width="960" height="544" alt="IC-9700 screen in the AMBER theme with spectrum and waterfall"></div>
+    </div>
+    <div>
+      <h2>Four themes, calmer screens</h2>
+      <p>Amber, Blue and Dark have flat keys without borders, redrawn icons and only a few text sizes. Icom keeps the original look.</p>
+      <p>Change the theme at any time under <b>MENU &gt; SET &gt; Display &gt; Display Type</b>: A is Amber, B Blue, C Icom and D Dark.</p>
+      <div class="tabs" id="themes" role="group" aria-label="Theme shown in the preview">
+        <button data-t="amber" aria-pressed="true">Amber</button><button data-t="blue" aria-pressed="false">Blue</button><button data-t="icom" aria-pressed="false">Icom</button><button data-t="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="w two">
+    <div>
+      <h2>See up to 6 MHz at once</h2>
+      <p>The SPAN key now continues after ±500k with ±1.0M, ±2.0M and ±3.0M. At ±3.0M the scope covers more than half of the 70 cm band.</p>
+      <p>Wider spans show less detail: at ±3.0M one point on the screen is about 13 kHz wide.</p>
+    </div>
+    <div class="screen"><img id="span" src="images/amber-span.png" width="960" height="544" alt="Scope with a span of ±3 MHz" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="w two">
+    <div class="screen"><img id="dual" src="images/amber-dual.png" width="960" height="544" alt="MAIN and SUB with the memory name DM0NDR in the title bar of the scope" loading="lazy"></div>
+    <div>
+      <h2>The memory name, where you look</h2>
+      <p>The words SPECTRUM SCOPE are gone. In memory mode the title bar shows the name of the channel. It belongs to MAIN or SUB, whichever the scope is showing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="w">
+    <h2>Two band memory scan</h2>
+    <div class="two" style="align-items:start;margin-top:6px">
+      <div><p>Icom's memory scan stays on one band. This one goes through all channels of a band, then moves to the band that the other receiver is not using, and back again.</p></div>
+      <div>
+        <p>Start it in memory mode under <b>MENU &gt; SCAN</b> with <b>TWO BAND MEMORY SCAN</b>, on MAIN or on SUB. The other receiver is never touched. Speed, pause and resume are the radio's own settings, and the scan continues after the radio was switched off.</p>
+        <p class="dim">Each free band needs at least one stored channel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,52px);margin-top:24px}
+.files>div{border-top:3px solid var(--acc);padding-top:16px}
+.files code{display:block;margin:.5em 0}
+ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
+.note{border:2px solid var(--warn);border-radius:8px;padding:18px 22px;margin-top:30px}.note h3{color:var(--warn)}.note p{max-width:none}
+@media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="w">
+    <h2>Two files work</h2>
+    <div class="files">
+      <div>
+        <h3>Icom E 1.50</h3>
+        <code>9700E150.dat</code>
+        <p>From Icom's download page. You get Icom's firmware with the four additions above. The patcher also puts in SQ6EMM's bootloader, because Icom's own cannot go back to the previous firmware if a new one doesn't start.</p>
+      </div>
+      <div>
+        <h3>SQ6EMM 20261119v14</h3>
+        <code>9700E150_20261119v14.dat</code>
+        <p>All of SQ6EMM's functions stay: transverters, the decoders, beacon, APRS and more. Make this file first with <a href="https://sq6emm.github.io/icom-custom-firmware/">his patcher</a>, and copy his SD card apps as described there.</p>
+      </div>
+    </div>
+    <p style="margin-top:26px;max-width:none">Other versions are refused. The result is only offered if it is identical to the tested build.</p>
+  </div>
+</section>
+
+<section class="plain">
+  <div class="w two" style="align-items:start">
+    <div>
+      <h2>Installing it</h2>
+      <ol>
+        <li>Save your settings to the SD card: <b>MENU &gt; SET &gt; SD Card &gt; Save Setting</b>.</li>
+        <li>Copy the patched file into the folder <code>IC-9700</code> on the SD card.</li>
+        <li>Use a stable power supply, and don't switch off during the update.</li>
+        <li>On the radio: <b>MENU &gt; SET &gt; SD Card &gt; Firmware Update</b>, then choose the file.</li>
+        <li>The start screen now shows <b>DF4MC mod</b>. Choose your theme under Display Type.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Going back</h2>
+      <p>The radio keeps the previous firmware. Hold <b>POWER</b> while you connect the DC supply, for about 5 seconds, and it starts the other one.</p>
+      <p>You can also install any older file again. <b>First set the span to ±500k or less</b>, because other versions don't know the wider ones.</p>
+      <p class="dim">Remote programs may not know the new spans.</p>
+    </div>
+  </div>
+  <div class="w"><div class="note"><h3>At your own risk</h3><p>This is not Icom software and may void your warranty. If the power fails while the bootloader is being written, the radio may need repair with a flash programmer. It is only for the European version (E) of the IC-9700.</p></div></div>
+</section>
+
+<style>
+#patcher p{margin:.6em 0}
+#drop{min-height:190px;border:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);border-radius:8px;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:18px;cursor:pointer}
+#drop.over{background:var(--key)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#file:focus-visible+#drop{outline:3px solid var(--acc);outline-offset:3px}
+#state{min-height:3.1em}#state.bad{color:var(--warn)}
+#bar{height:6px;margin-top:14px;border-radius:3px;background:var(--key);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#save{width:100%}
+</style>
+<section class="band" id="patcher">
+  <div class="w two" style="align-items:start">
+    <div>
+      <h2>Patch your firmware</h2>
+      <p>Choose the original <code>9700E150.dat</code> from Icom or SQ6EMM's <code>9700E150_20261119v14.dat</code>. A few seconds later you can save the patched file.</p>
+      <p class="dim">The file stays on your computer. Nothing is uploaded.</p>
+    </div>
+    <div>
+      <input type="file" id="file" accept=".dat">
+      <label id="drop" for="file"><span class="btn go">Choose .dat file</span><span class="dim">or drop it here</span></label>
+      <div id="bar"><i></i></div>
+      <p id="state" role="status">No file chosen yet.</p>
+      <a id="save" class="btn go" hidden>Save patched firmware</a>
+    </div>
+  </div>
+</section>
+
+<footer class="w plain">
+  <p>Based on the work of <a href="https://github.com/sq6emm/icom-custom-firmware">Dawid SQ6EMM</a>, whose tools and bootloader made this possible (MIT license). Lettering: <a href="https://github.com/jpt/barlow">Barlow</a> by Jeremy Tribby (SIL Open Font License).</p>
+  <p class="dim">No Icom firmware is distributed here. The screens on this page were drawn by the patched firmware in an emulator, with example signals. Icom is a trademark of Icom Incorporated; this project has no connection with the company. 73 de DF4MC</p>
+</footer>
+
+<script src="patcher.js"></script>
+<script>
+{
+  IC9700.recipes = {};
+  const $ = id => document.getElementById(id);
+  const KNOWN = { '6f04fd2248ba39254ed01b30b52ce36a': 'icom', '348d1d6118c94e05df0b3027f2dbd103': 'v14' }, LABEL = { icom: 'Icom E 1.50', v14: 'SQ6EMM 20261119v14' };
+  const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  let theme = 'amber';
+  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png`; $('dual').src = `images/${theme}-dual.png`; };
+
+  const bar = $('bar').firstElementChild, tell = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
+  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js`; s.onload = ok; s.onerror = () => no(new Error('The patch data could not be loaded. Please reload the page.')); document.head.append(s); });
+  let url = null, busy = false;
+  async function run(f) {
+    if (busy || !f) return; busy = true; $('save').hidden = true; bar.style.width = '4%'; if (url) URL.revokeObjectURL(url); url = null;
+    try {
+      tell('Reading ' + f.name); if (f.size > 64e6) throw new Error('This file is too large to be an IC-9700 firmware.');
+      const raw = new Uint8Array(await f.arrayBuffer()), sum = IC9700.md5(raw), k = KNOWN[sum];
+      if (!k) { const done = [['icom'], ['v14']]; for (const [x] of done) { await recipe(x); const m = await IC9700.openRecipe(Uint8Array.from(atob(IC9700.recipes[x]), c => c.charCodeAt(0))); if (m.out_md5 === sum) throw new Error('This file is already patched. You can install it as it is.'); } throw new Error('This is neither Icom E 1.50 nor SQ6EMM 20261119v14 (MD5 ' + sum + '). Please choose one of these two files.'); }
+      await recipe(k); const m = await IC9700.openRecipe(Uint8Array.from(atob(IC9700.recipes[k]), c => c.charCodeAt(0))); let n = 0;
+      const r = await IC9700.patch(raw, m, t => { bar.style.width = 8 + 90 * n++ / 9 + '%'; tell(LABEL[k] + ': ' + t.charAt(0).toLowerCase() + t.slice(1)); });
+      url = URL.createObjectURL(new Blob([r.data], { type: 'application/octet-stream' })); $('save').href = url; $('save').download = r.name; $('save').hidden = false; bar.style.width = '100%';
+      tell(`Done: ${LABEL[k]} is patched and identical to the tested build. MD5 ${r.md5}`);
+    } catch (e) { bar.style.width = '0'; tell(typeof DecompressionStream === 'undefined' ? 'This browser is too old. Please use a current Firefox, Chrome, Edge or Safari.' : e.message, true); }
+    busy = false;
+  }
+  $('file').onchange = e => { run(e.target.files[0]); e.target.value = ''; };
+  const d = $('drop');
+  for (const t of ['dragenter', 'dragover']) addEventListener(t, e => { e.preventDefault(); d.classList.add('over'); });
+  for (const t of ['dragleave', 'drop']) addEventListener(t, e => { e.preventDefault(); d.classList.remove('over'); });
+  addEventListener('drop', e => { $('patcher').scrollIntoView(); run(e.dataTransfer.files[0]); });
+}
+</script>
+</body>
+</html>
