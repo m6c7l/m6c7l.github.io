@@ -178,7 +178,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   <p class="dim">No Icom firmware is distributed here. The screens on this page were drawn by the patched firmware in an emulator, with example signals. Icom is a trademark of Icom Incorporated; this project has no connection with the company. 73 de DF4MC</p>
 </footer>
 
-<script src="patcher.js"></script>
+<script src="patcher.js?v=3"></script>
 <script>
 {
   IC9700.recipes = {};
@@ -190,7 +190,8 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png`; $('dual').src = `images/${theme}-dual.png`; };
 
   const bar = $('bar').firstElementChild, tell = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
-  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js`; s.onload = ok; s.onerror = () => no(new Error('The patch data could not be loaded. Please reload the page.')); document.head.append(s); });
+  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=3`;   // new number with every new version, so that no browser uses an old copy
+    s.onload = ok; s.onerror = () => no(new Error('The patch data could not be loaded. Please reload the page.')); document.head.append(s); });
   let url = null, busy = false;
   async function run(f) {
     if (busy || !f) return; busy = true; $('save').hidden = true; bar.style.width = '4%'; if (url) URL.revokeObjectURL(url); url = null;
