@@ -46,11 +46,15 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 .tabs button{padding:0 6px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.menus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
+.menus figure{margin:0}.menus .screen{display:block;padding:6px;border-radius:8px}
+.menus figcaption{margin-top:8px;font-weight:600;text-align:center}
+@media(max-width:860px){.menus{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band">
   <div class="w two">
     <div>
-      <div class="screen"><img id="shot" src="images/amber-wide.png" width="960" height="544" alt="IC-9700 screen in the AMBER theme with spectrum and waterfall"></div>
+      <div class="screen"><img id="shot" src="images/amber-wide.png?v=4" width="960" height="544" alt="IC-9700 screen in the AMBER theme with spectrum and waterfall"></div>
     </div>
     <div>
       <h2>Four themes, calmer screens</h2>
@@ -61,6 +65,12 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
       </div>
     </div>
   </div>
+  <div class="w"><div class="menus" id="menus">
+    <figure><a class="screen" href="images/amber-menu.png?v=4"><img data-m="menu" src="images/amber-menu.png?v=4" width="960" height="544" alt="MENU page with redrawn icons" loading="lazy"></a><figcaption>Main menu</figcaption></figure>
+    <figure><a class="screen" href="images/amber-set.png?v=4"><img data-m="set" src="images/amber-set.png?v=4" width="960" height="544" alt="Display settings with the entry Display Type" loading="lazy"></a><figcaption>Display settings</figcaption></figure>
+    <figure><a class="screen" href="images/amber-memory.png?v=4"><img data-m="memory" src="images/amber-memory.png?v=4" width="960" height="544" alt="Memory list with the channel DM0NDR chosen" loading="lazy"></a><figcaption>Memory list</figcaption></figure>
+    <figure><a class="screen" href="images/amber-vfo.png?v=4"><img data-m="vfo" src="images/amber-vfo.png?v=4" width="960" height="544" alt="VFO/MEMORY keys below MAIN and SUB" loading="lazy"></a><figcaption>VFO and memory</figcaption></figure>
+  </div></div>
 </section>
 
 <section class="plain">
@@ -69,14 +79,15 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
       <h2>See up to 6 MHz at once</h2>
       <p>The SPAN key now continues after ±500k with ±1.0M, ±2.0M and ±3.0M. At ±3.0M the scope covers more than half of the 70 cm band.</p>
       <p>Wider spans show less detail: at ±3.0M one point on the screen is about 13 kHz wide.</p>
+      <p>In CENTER, the labels at both edges (such as −500k and +500k) are gone, and <b>k</b> or <b>M</b> in the middle of the scale shows the unit. FIX and the other screens with real frequencies keep their edge labels.</p>
     </div>
-    <div class="screen"><img id="span" src="images/amber-span.png" width="960" height="544" alt="Scope with a span of ±3 MHz" loading="lazy"></div>
+    <div class="screen"><img id="span" src="images/amber-span.png?v=4" width="960" height="544" alt="Scope with a span of ±3 MHz" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
   <div class="w two">
-    <div class="screen"><img id="dual" src="images/amber-dual.png" width="960" height="544" alt="MAIN and SUB with the memory name DM0NDR in the title bar of the scope" loading="lazy"></div>
+    <div class="screen"><img id="dual" src="images/amber-dual.png?v=4" width="960" height="544" alt="MAIN and SUB with the memory name DM0NDR in the title bar of the scope" loading="lazy"></div>
     <div>
       <h2>The memory name, where you look</h2>
       <p>The words SPECTRUM SCOPE are gone. In memory mode the title bar shows the name of the channel. It belongs to MAIN or SUB, whichever the scope is showing.</p>
@@ -187,7 +198,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   const OLD = ['adca9b18565bfa93d50d79981e6a46c6', 'e8ead7b7cf987097afc34cd2ffbb7703', 'b57fed5a2dc277011d8b349d01834893', '3618a6a6626075bcb9d6299583ef1e21'];   // results of earlier versions
   const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   let theme = 'amber';
-  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png`; $('dual').src = `images/${theme}-dual.png`; };
+  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png?v=4`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png?v=4`; $('dual').src = `images/${theme}-dual.png?v=4`; $('menus').querySelectorAll('img').forEach(i => { i.parentNode.href = i.src = `images/${theme}-${i.dataset.m}.png?v=4`; }); };
 
   const bar = $('bar').firstElementChild, tell = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
   const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=3`;   // new number with every new version, so that no browser uses an old copy
