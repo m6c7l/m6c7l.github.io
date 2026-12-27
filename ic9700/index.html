@@ -34,9 +34,9 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 .top p:not(.ver){font-size:19px;color:var(--dim);max-width:62ch;margin:.7em 0 1.3em}
 </style>
 <header class="w top">
-  <p class="ver">Version 1.1</p>
+  <p class="ver">Version 1.2</p>
   <h1>Icom IC-9700 firmware patcher</h1>
-  <p>Four display themes, memory names in the scope, spans up to ±3 MHz, an expanded meter with finer resolution and a memory scan across two bands. For the Icom IC-9700 (E), by Manfred DF4MC.</p>
+  <p>Four display themes, memory names in the scope, spans up to ±3 MHz, a scope that can use the whole lower screen, an expanded meter with finer resolution and a memory scan across two bands. For the Icom IC-9700 (E), by Manfred DF4MC.</p>
   <a class="btn go" href="#patcher">Patch your firmware</a>
 </header>
 
@@ -56,7 +56,7 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 <section class="band">
   <div class="w two">
     <div>
-      <div class="screen"><img id="shot" src="images/amber-wide.png?v=5" width="960" height="544" alt="IC-9700 screen in the AMBER theme with spectrum and waterfall"></div>
+      <div class="screen"><img id="shot" src="images/amber-wide.png?v=6" width="960" height="544" alt="IC-9700 screen in the AMBER theme with spectrum and waterfall"></div>
     </div>
     <div>
       <h2>Four themes, calmer screens</h2>
@@ -68,10 +68,10 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
     </div>
   </div>
   <div class="w"><div class="menus" id="menus">
-    <figure><a class="screen" href="images/amber-menu.png?v=5"><img data-m="menu" src="images/amber-menu.png?v=5" width="960" height="544" alt="MENU page with redrawn icons" loading="lazy"></a><figcaption>Main menu</figcaption></figure>
-    <figure><a class="screen" href="images/amber-set.png?v=5"><img data-m="set" src="images/amber-set.png?v=5" width="960" height="544" alt="Display settings with the entry Display Type" loading="lazy"></a><figcaption>Display settings</figcaption></figure>
-    <figure><a class="screen" href="images/amber-memory.png?v=5"><img data-m="memory" src="images/amber-memory.png?v=5" width="960" height="544" alt="Memory list with the channel DM0NDR chosen" loading="lazy"></a><figcaption>Memory list</figcaption></figure>
-    <figure><a class="screen" href="images/amber-vfo.png?v=5"><img data-m="vfo" src="images/amber-vfo.png?v=5" width="960" height="544" alt="VFO/MEMORY keys below MAIN and SUB" loading="lazy"></a><figcaption>VFO and memory</figcaption></figure>
+    <figure><a class="screen" href="images/amber-menu.png?v=6"><img data-m="menu" src="images/amber-menu.png?v=6" width="960" height="544" alt="MENU page with redrawn icons" loading="lazy"></a><figcaption>Main menu</figcaption></figure>
+    <figure><a class="screen" href="images/amber-set.png?v=6"><img data-m="set" src="images/amber-set.png?v=6" width="960" height="544" alt="Display settings with the entry Display Type" loading="lazy"></a><figcaption>Display settings</figcaption></figure>
+    <figure><a class="screen" href="images/amber-memory.png?v=6"><img data-m="memory" src="images/amber-memory.png?v=6" width="960" height="544" alt="Memory list with the channel DM0NDR chosen" loading="lazy"></a><figcaption>Memory list</figcaption></figure>
+    <figure><a class="screen" href="images/amber-vfo.png?v=6"><img data-m="vfo" src="images/amber-vfo.png?v=6" width="960" height="544" alt="VFO/MEMORY keys below MAIN and SUB" loading="lazy"></a><figcaption>VFO and memory</figcaption></figure>
   </div></div>
 </section>
 
@@ -83,16 +83,19 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
       <p>Wider spans show less detail: at ±3.0M one point on the screen is about 13 kHz wide.</p>
       <p>In CENTER, the labels at both edges (such as −500k and +500k) are gone, and <b>k</b> or <b>M</b> in the middle of the scale shows the unit. FIX and the other screens with real frequencies keep their edge labels.</p>
     </div>
-    <div class="screen"><img id="span" src="images/amber-span.png?v=5" width="960" height="544" alt="Scope with a span of ±3 MHz" loading="lazy"></div>
+    <div class="screen"><img id="span" src="images/amber-span.png?v=6" width="960" height="544" alt="Scope with a span of ±3 MHz" loading="lazy"></div>
   </div>
 </section>
 
 <section class="band">
   <div class="w two">
-    <div class="screen"><img id="dual" src="images/amber-dual.png?v=5" width="960" height="544" alt="MAIN and SUB with the memory name DM0NDR in the title bar of the scope" loading="lazy"></div>
+    <div class="screen"><img id="nokeys" src="images/amber-nokeys.png?v=6" width="960" height="544" alt="Scope with the key row hidden and a taller waterfall" loading="lazy"></div>
     <div>
-      <h2>The memory name, where you look</h2>
-      <p>The words SPECTRUM SCOPE are gone. In memory mode the title bar shows the name of the channel. It belongs to MAIN or SUB, whichever the scope is showing.</p>
+      <h2>More scope with one short press</h2>
+      <p>With the scope open, a short press of <b>M.SCOPE</b> hides the keys at the bottom, and the scope uses their space. Another short press brings them back.</p>
+      <p>The small waterfall of the expanded view then shows 73 lines instead of 41. In the normal view, the spectrum becomes taller too.</p>
+      <p>Hold M.SCOPE for 1 second to open or close the scope, as before. It works in the same way with dualwatch on and off, in all four themes. The keys are visible again each time you open the scope.</p>
+      <p class="dim">Icom's mini scope, which a short press showed with dualwatch off, no longer appears.</p>
     </div>
   </div>
 </section>
@@ -100,17 +103,27 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 <section class="plain">
   <div class="w two">
     <div>
+      <h2>The memory name, where you look</h2>
+      <p>The words SPECTRUM SCOPE are gone. In memory mode the title bar shows the name of the channel. It belongs to MAIN or SUB, whichever the scope is showing.</p>
+    </div>
+    <div class="screen"><img id="dual" src="images/amber-dual.png?v=6" width="960" height="544" alt="MAIN and SUB with the memory name DM0NDR in the title bar of the scope" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="w two">
+    <div class="screen"><img id="meter" src="images/amber-meter.png?v=6" width="960" height="544" alt="The meter with its scales for signal, power, SWR, ALC, COMP, VD and ID" loading="lazy"></div>
+    <div>
       <h2>Expanded meter with finer resolution</h2>
       <p>With the scope on, the meter now uses the full width below the mode and filter keys: 47 segments instead of 31, and a thicker bar.</p>
       <p>While you transmit, each meter has its own scale: power in %, SWR, ALC, COMP in dB, VD in volts and ID in amperes. While receiving, it is always the S-meter.</p>
       <p>All labels are now in one row above the frequency. The big meter without the scope also shows 75 % power.</p>
       <p class="dim">For Amber, Blue and Dark. Icom keeps its original meter.</p>
     </div>
-    <div class="screen"><img id="meter" src="images/amber-meter.png?v=5" width="960" height="544" alt="The meter with its scales for signal, power, SWR, ALC, COMP, VD and ID" loading="lazy"></div>
   </div>
 </section>
 
-<section class="band">
+<section class="plain">
   <div class="w">
     <h2>Two band memory scan</h2>
     <div class="two" style="align-items:start;margin-top:6px">
@@ -131,7 +144,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
 .note{border:2px solid var(--warn);border-radius:8px;padding:18px 22px;margin-top:30px}.note h3{color:var(--warn)}.note p{max-width:none}
 @media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="plain">
+<section class="band">
   <div class="w">
     <h2>Two files work</h2>
     <div class="files">
@@ -150,7 +163,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   </div>
 </section>
 
-<section class="band">
+<section class="plain">
   <div class="w two" style="align-items:start">
     <div>
       <h2>Installing it</h2>
@@ -182,7 +195,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
 #bar{height:6px;margin-top:14px;border-radius:3px;background:var(--key);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 #save{width:100%}
 </style>
-<section class="plain" id="patcher">
+<section class="band" id="patcher">
   <div class="w two" style="align-items:start">
     <div>
       <h2>Patch your firmware</h2>
@@ -204,19 +217,19 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   <p class="dim">No Icom firmware is distributed here. The screens on this page were drawn by the patched firmware in an emulator, with example signals. Icom is a trademark of Icom Incorporated; this project has no connection with the company. 73 de DF4MC</p>
 </footer>
 
-<script src="patcher.js?v=4"></script>
+<script src="patcher.js?v=5"></script>
 <script>
 {
   IC9700.recipes = {};
   const $ = id => document.getElementById(id);
   const KNOWN = { '6f04fd2248ba39254ed01b30b52ce36a': 'icom', '348d1d6118c94e05df0b3027f2dbd103': 'v14' }, LABEL = { icom: 'Icom E 1.50', v14: 'SQ6EMM 20261119v14' };
-  const OLD = ['adca9b18565bfa93d50d79981e6a46c6', 'e8ead7b7cf987097afc34cd2ffbb7703', 'b57fed5a2dc277011d8b349d01834893', '3618a6a6626075bcb9d6299583ef1e21', '3a3ad47cd3c287d528a85e91b3887a68', '6e201f9401c6eb0a7d00af7a10572121'];   // results of earlier versions
+  const OLD = ['a9b54fb0e569da844b5125e86309e6d2', '33b1f400cf76eb421e866a88d336949f', 'adca9b18565bfa93d50d79981e6a46c6', 'e8ead7b7cf987097afc34cd2ffbb7703', 'b57fed5a2dc277011d8b349d01834893', '3618a6a6626075bcb9d6299583ef1e21', '3a3ad47cd3c287d528a85e91b3887a68', '6e201f9401c6eb0a7d00af7a10572121'];   // results of earlier versions
   const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   let theme = 'amber';
-  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png?v=5`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png?v=5`; $('dual').src = `images/${theme}-dual.png?v=5`; $('meter').src = `images/${theme}-meter.png?v=5`; $('menus').querySelectorAll('img').forEach(i => { i.parentNode.href = i.src = `images/${theme}-${i.dataset.m}.png?v=5`; }); };
+  $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png?v=6`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png?v=6`; $('dual').src = `images/${theme}-dual.png?v=6`; $('nokeys').src = `images/${theme}-nokeys.png?v=6`; $('meter').src = `images/${theme}-meter.png?v=6`; $('menus').querySelectorAll('img').forEach(i => { i.parentNode.href = i.src = `images/${theme}-${i.dataset.m}.png?v=6`; }); };
 
   const bar = $('bar').firstElementChild, tell = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
-  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=4`;   // new number with every new version, so that no browser uses an old copy
+  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=5`;   // new number with every new version, so that no browser uses an old copy
     s.onload = ok; s.onerror = () => no(new Error('The patch data could not be loaded. Please reload the page.')); document.head.append(s); });
   let url = null, busy = false;
   async function run(f) {
