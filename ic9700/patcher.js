@@ -99,7 +99,7 @@ function records(g) {
     const t = le(g, p); if (t < 32 && le(g, p + 4) === 32 && le(g, p + 8) === 0) { const w = g[p + 12] | g[p + 13] << 8, h = g[p + 14] | g[p + 15] << 8; if (w > 0 && w <= 480 && h > 0 && h <= 272 && le(g, p + 16) < 256) a.push([p, t, w, h]); }
   } return a;
 }
-function pictures(g, first, ops, tab, pix) {
+function pictures(g, first, ops, tab, pix, own) {
   const o = g.slice(), R = records(g), r = new Reader(ops), t = new Reader(tab), n4 = pix.length / 4; let q = 0;
   while (r.more) {
     const i = r.v(), kind = r.b[r.p++], [a, , w, h] = R[i], s = (w + 3 >> 2) * 16;
@@ -108,7 +108,9 @@ function pictures(g, first, ops, tab, pix) {
     for (const c of Array.from(seen.keys()).sort((x, y) => x - y)) { seen.set(c, le(t.b, t.p)); t.p += 4; }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const at = a + 32 + y * s + 4 * x; putle(o, at, seen.get(le(src, at))); }
   }
-  need(q === n4 && !t.more, 'picture data does not match'); return o;
+  need(q === n4 && !t.more, 'picture data does not match');
+  for (const x = new Reader(own); x.more;) { const at = x.v(), l = x.v(); o.set(x.take(l), at); }   // own additions, written over the rest
+  return o;
 }
 
 /* TrueType: our letters and Icom's characters in one block, both with the shared outlines */
@@ -144,7 +146,7 @@ async function patch(raw, m, say = () => {}) {
   await step('Adding the new functions and pictures');
   const base = new Uint8Array(m.main_len); base.set(img); const M = {}, G = { ICOM: g };
   for (const n of NAMES) M[n] = sparse(base, M.AMBER, m.sec['m_ops_' + n], m.sec['m_lit_' + n]);
-  for (const n of ['AMBER', 'BLUE', 'DARK']) G[n] = pictures(g, G.AMBER, m.sec['g_ops_' + n], m.sec['g_tab_' + n], m.sec['g_pix_' + n]);
+  for (const n of ['AMBER', 'BLUE', 'DARK']) G[n] = pictures(g, G.AMBER, m.sec['g_ops_' + n], m.sec['g_tab_' + n], m.sec['g_pix_' + n], m.sec['g_own_' + n]);
   const f0 = body.slice(FONT + 4, FONT + 4 + le(body, FONT)), s0 = body.slice(SMALL + 4, SMALL + 4 + le(body, SMALL)), F = fonts(f0, s0, m);
   const seg = m.sec.seg, total = 48 + seg.length + 8, packs = [], offs = []; let o = total;
   for (const n of NAMES) {
