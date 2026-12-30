@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Icom IC-9700 firmware patcher</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Browser patcher for the Icom IC-9700: four display themes, memory names in the scope, spans up to ±3 MHz, an expanded meter and a two band memory scan. For Icom E 1.50 and SQ6EMM 20261119v14.">
+<meta name="description" content="Browser patcher for the Icom IC-9700: four display themes, memory names in the scope, spans up to ±3 MHz, an expanded meter, a two band memory scan and CAT control of MAIN and SUB. For Icom E 1.50 and SQ6EMM 20261119v14.">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2)}
@@ -32,11 +32,13 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 .top{padding-block:clamp(28px,5vw,64px)}
 .top .ver{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:6px;background:var(--key);color:var(--ink);font-size:16px;font-weight:600}
 .top p:not(.ver){font-size:19px;color:var(--dim);max-width:62ch;margin:.7em 0 1.3em}
+.top p.for{font-size:17px;color:var(--ink)}
 </style>
 <header class="w top">
-  <p class="ver">Version 1.3</p>
+  <p class="ver">Version 1.4</p>
   <h1>Icom IC-9700 firmware patcher</h1>
-  <p>Four display themes, memory names in the scope, spans up to ±3 MHz, thinner lines in the waterfall, a scope that can use the whole lower screen, an expanded meter with finer resolution and a memory scan across two bands. For the Icom IC-9700 (E), by Manfred DF4MC.</p>
+  <p>Four display themes, memory names in the scope, spans up to ±3 MHz, thinner lines in the waterfall, a scope that can use the whole lower screen, an expanded meter with finer resolution, a memory scan across two bands and direct CAT control of both receivers.</p>
+  <p class="for">For the Icom IC-9700 (E), by Manfred DF4MC.<br>Supported firmware: Icom E 1.50 and SQ6EMM 20261119v14.</p>
   <a class="btn go" href="#patcher">Patch your firmware</a>
 </header>
 
@@ -166,11 +168,30 @@ button:hover,.btn:hover{filter:brightness(1.2)}button[aria-pressed=true],.go{bac
 .files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,52px);margin-top:24px}
 .files>div{border-top:3px solid var(--acc);padding-top:16px}
 .files code{display:block;margin:.5em 0}
+.cat p{margin:0;padding:12px 0;border-bottom:1px solid var(--key);max-width:none}.cat p:first-child{padding-top:4px}.cat code{display:block;color:var(--acc);font-size:17px}.cat span{color:var(--dim)}
 ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
 .note{border:2px solid var(--warn);border-radius:8px;padding:18px 22px;margin-top:30px}.note h3{color:var(--warn)}.note p{max-width:none}
 @media(max-width:760px){.files{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="plain">
+  <div class="w two" style="align-items:start">
+    <div>
+      <h2>Control MAIN and SUB by CAT</h2>
+      <p>Most CAT commands of the IC-9700 only reach the selected receiver. The new <b>command 29</b> names the receiver: put <code>29 00</code> for MAIN or <code>29 01</code> for SUB in front of a normal command. It works as on the IC-7610.</p>
+      <p>The selection on the radio does not change, and all other commands work as before. Behind 29 you can use frequency, mode, both VFOs, levels, filters, tones, S-meter and more, but no transmit commands.</p>
+      <p><a href="https://github.com/m6c7l/icom-ic-9700-custom-firmware/blob/HEAD/CAT29.md">All commands, with examples and test scripts</a></p>
+      <p class="dim">For programmers. Your CAT program must support command 29 for the IC-9700.</p>
+    </div>
+    <div class="cat">
+      <p><code>29 01 03</code><span>Read the frequency of SUB</span></p>
+      <p><code>29 01 05 00 50 43 32 04</code><span>Set SUB to 432.435 MHz</span></p>
+      <p><code>29 01 06 01 01</code><span>Set SUB to USB, FIL1</span></p>
+      <p><code>29 00 14 02 01 28</code><span>Set the RF gain of MAIN to 50 %</span></p>
+      <p><code>29 01 15 02</code><span>Read the S-meter of SUB</span></p>
+    </div>
+  </div>
+</section>
+<section class="band">
   <div class="w">
     <h2>Two files work</h2>
     <div class="files">
@@ -190,7 +211,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   </div>
 </section>
 
-<section class="band">
+<section class="plain">
   <div class="w two" style="align-items:start">
     <div>
       <h2>Installing it</h2>
@@ -222,7 +243,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
 #bar{height:6px;margin-top:14px;border-radius:3px;background:var(--key);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 #save{width:100%}
 </style>
-<section class="plain" id="patcher">
+<section class="band" id="patcher">
   <div class="w two" style="align-items:start">
     <div>
       <h2>Patch your firmware</h2>
@@ -244,13 +265,13 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   <p class="dim">No Icom firmware is distributed here. The screens on this page were drawn by the patched firmware in an emulator, with example signals. Icom is a trademark of Icom Incorporated; this project has no connection with the company. 73 de DF4MC</p>
 </footer>
 
-<script src="patcher.js?v=6"></script>
+<script src="patcher.js?v=7"></script>
 <script>
 {
   IC9700.recipes = {};
   const $ = id => document.getElementById(id);
   const KNOWN = { '6f04fd2248ba39254ed01b30b52ce36a': 'icom', '348d1d6118c94e05df0b3027f2dbd103': 'v14' }, LABEL = { icom: 'Icom E 1.50', v14: 'SQ6EMM 20261119v14' };
-  const OLD = ['30e1d36ffc0abe3d5d851f8b51c544d6', '3988bd0d47ec8518bf4cb78c6ee4eec8', 'a9b54fb0e569da844b5125e86309e6d2', '33b1f400cf76eb421e866a88d336949f', 'adca9b18565bfa93d50d79981e6a46c6', 'e8ead7b7cf987097afc34cd2ffbb7703', 'b57fed5a2dc277011d8b349d01834893', '3618a6a6626075bcb9d6299583ef1e21', '3a3ad47cd3c287d528a85e91b3887a68', '6e201f9401c6eb0a7d00af7a10572121'];   // results of earlier versions
+  const OLD = ['30e1d36ffc0abe3d5d851f8b51c544d6', '3988bd0d47ec8518bf4cb78c6ee4eec8', 'a9b54fb0e569da844b5125e86309e6d2', '33b1f400cf76eb421e866a88d336949f', 'adca9b18565bfa93d50d79981e6a46c6', 'e8ead7b7cf987097afc34cd2ffbb7703', 'b57fed5a2dc277011d8b349d01834893', '3618a6a6626075bcb9d6299583ef1e21', '3a3ad47cd3c287d528a85e91b3887a68', '6e201f9401c6eb0a7d00af7a10572121', 'ed302f4efb3b5f22ecec268d4c63856e', '717ec97df94319254c274e8a1d945df1'];   // results of earlier versions
   const press = (box, b) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   // the video is only loaded when somebody starts it
   $('film').controls = false; $('play').hidden = false;
@@ -259,7 +280,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
   $('themes').onclick = e => { const b = e.target.closest('button'); if (!b) return; press($('themes'), b); theme = b.dataset.t; $('shot').src = `images/${theme}-wide.png?v=7`; $('shot').alt = `IC-9700 screen in the ${theme.toUpperCase()} theme with spectrum and waterfall`; $('span').src = `images/${theme}-span.png?v=7`; $('dual').src = `images/${theme}-dual.png?v=7`; $('nokeys').src = `images/${theme}-nokeys.png?v=7`; $('rbw').src = `images/${theme}-rbw.png?v=7`; $('meter').src = `images/${theme === 'icom' ? 'blue' : theme}-meter.png?v=7`; $('menus').querySelectorAll('img').forEach(i => { i.parentNode.href = i.src = `images/${theme}-${i.dataset.m}.png?v=7`; }); };
 
   const bar = $('bar').firstElementChild, tell = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
-  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=6`;   // new number with every new version, so that no browser uses an old copy
+  const recipe = k => new Promise((ok, no) => { if (IC9700.recipes[k]) return ok(); const s = document.createElement('script'); s.src = `recipes/${k}.js?v=7`;   // new number with every new version, so that no browser uses an old copy
     s.onload = ok; s.onerror = () => no(new Error('The patch data could not be loaded. Please reload the page.')); document.head.append(s); });
   let url = null, busy = false;
   async function run(f) {
