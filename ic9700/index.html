@@ -186,6 +186,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
       </div>
     </div>
     <p style="margin-top:26px;max-width:none">Other versions are refused. The result is only offered if it is identical to the tested build.</p>
+    <div class="note"><h3>Don't install Icom's version 1.60 yet</h3><p>Icom says that the radio cannot go back to version 1.50 or older after the update to 1.60. This patch only works with E 1.50, so you would lose it. It is not known yet whether starting the previous firmware with the POWER key still works after 1.60.</p><p>Icom lists only two main changes in 1.60: firmware updates over the network, and a better grid display for D-STAR pictures. For most users it is not worth updating.</p></div>
   </div>
 </section>
 
@@ -267,6 +268,7 @@ ol{padding-left:1.3em;max-width:70ch}li{margin:.5em 0;padding-left:.3em}
       tell('Reading ' + f.name); if (f.size > 64e6) throw new Error('This file is too large to be an IC-9700 firmware.');
       const raw = new Uint8Array(await f.arrayBuffer()), sum = IC9700.md5(raw), k = KNOWN[sum];
       if (OLD.includes(sum)) throw new Error('This file was patched with an earlier version. Please choose the original file, to get the current version.');
+      if (sum === 'a68e927744bf5faf89e64defb431f316') throw new Error('This is Icom E 1.60. The patcher does not support it. Please don\'t install it if you want to use this patch: Icom says that you cannot go back to 1.50 afterwards.');
       if (!k) { const done = [['icom'], ['v14']]; for (const [x] of done) { await recipe(x); const m = await IC9700.openRecipe(Uint8Array.from(atob(IC9700.recipes[x]), c => c.charCodeAt(0))); if (m.out_md5 === sum) throw new Error('This file is already patched. You can install it as it is.'); } throw new Error('This is neither Icom E 1.50 nor SQ6EMM 20261119v14 (MD5 ' + sum + '). Please choose one of these two files.'); }
       await recipe(k); const m = await IC9700.openRecipe(Uint8Array.from(atob(IC9700.recipes[k]), c => c.charCodeAt(0))); let n = 0;
       const r = await IC9700.patch(raw, m, t => { bar.style.width = 8 + 90 * n++ / 9 + '%'; tell(LABEL[k] + ': ' + t.charAt(0).toLowerCase() + t.slice(1)); });
