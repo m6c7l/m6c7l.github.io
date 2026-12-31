@@ -108,8 +108,9 @@ function startMessages() {
 
 messages = [
 	'time actually is going slower right now.',
-	'wanna play? check out <a href="https://m6c7l.github.io/yase/">yase</a> and try to get more than 1500 points!',
-	'there may be more information about me <a href="https://cosa.th-luebeck.de/en/users/constapel">here</a>.',
+	'u like space games? check out <a href="https://m6c7l.github.io/yase/">yase</a> and try to get more than 1500 points.',
+	'ur ham with ic-9700? check out <a href="https://m6c7l.github.io/ic9700/">ic-9700 custom firmware</a>.',
+	'there may be more information about me <a href="https://www.qrz.com/db/DF4MC">here</a>.',
 	'go check out what\'s new at <a href="https://www.thingiverse.com/whoopsie/designs">thingiverse</a>.',
 	'imagination is more important than knowledge. - albert einstein',
 ]
