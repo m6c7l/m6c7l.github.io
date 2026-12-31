@@ -1,4 +1,5 @@
-```python
+```shell
+cat > m6c7l.py <<'EOF'
 #                          e=enumerate                  ; import sys  ,time,  #
 #                         numpy as n,os                 ,signal;p,v,  m=vars  #
 #                         ( ) .get("s")                 or os.system  ("")or  #
@@ -23,4 +24,6 @@ while 1:exec("".join(l[3  :76]for  l in  open(__file__      )  ) [    24: ]) ##
 ###############################################################################
 ###############################################################################
 # Based on "endoh1" by Yusuke Endoh (IOCCC 2012 winner), CC BY-SA 3.0
+EOF
+python3 m6c7l.py
 ```
